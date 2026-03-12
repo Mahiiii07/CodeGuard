@@ -1,0 +1,85 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+  width: 100vw;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+.login-brand {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.logo {
+  background: white;
+  height: 64px;
+  width: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.logo mat-icon {
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
+  color: #4f46e5;
+}
+
+.login-brand h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: -0.5px;
+}
+
+.login-brand p {
+  margin: 8px 0 0 0;
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+.login-card {
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.login-card mat-card-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-align: center;
+  width: 100%;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 8px 0;
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 14px;
+  margin-bottom: 16px;
+  text-align: center;
+  background: #fef2f2;
+  padding: 8px;
+  border-radius: 6px;
+}

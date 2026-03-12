@@ -1,0 +1,122 @@
+<div class="page-header" *ngIf="bug">
+  <div class="flex-center">
+    <button mat-icon-button routerLink="/bugs" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div>
+      <div class="bug-title-row">
+        <h1>{{ bug.title }}</h1>
+        <span [class]="'badge ' + getStatusClass(bug.status)">{{ getStatusText(bug.status) }}</span>
+        <span [class]="'badge ' + getPriorityClass(bug.priority)">{{ getPriorityText(bug.priority) }} Priority</span>
+      </div>
+      <p>Reported by <strong>{{ bug.createdByUserName || 'System' }}</strong> on {{ bug.createdDate | date:'medium' }}</p>
+    </div>
+  </div>
+  
+  <div class="header-actions">
+    <button mat-stroked-button color="primary" [routerLink]="['/bugs/edit', bug.id]">
+      <mat-icon>edit</mat-icon> Edit Bug
+    </button>
+  </div>
+</div>
+
+<div class="details-layout" *ngIf="bug">
+  <!-- Left Column: Bug Description -->
+  <div class="main-column">
+    <mat-card class="content-card">
+      <mat-card-header>
+        <mat-card-title>Description & Steps to Reproduce</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="description-text">{{ bug.description || 'No description provided.' }}</div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="content-card comment-section">
+      <mat-card-header>
+        <mat-card-title>Discussion</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="comment-list">
+          <div class="comment-item" *ngFor="let comment of comments">
+            <div class="comment-avatar">
+              <mat-icon>person</mat-icon>
+            </div>
+            <div class="comment-body">
+              <div class="comment-meta">
+                <span class="comment-author">{{ comment.userName }}</span>
+                <span class="comment-date">{{ comment.createdDate | date:'short' }}</span>
+                <button mat-icon-button class="delete-comment" *ngIf="currentUser?.role === 0 || currentUser?.id === comment.userId" (click)="deleteComment(comment.id)">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+              </div>
+              <div class="comment-text">{{ comment.commentText }}</div>
+            </div>
+          </div>
+          
+          <div class="empty-state" *ngIf="comments.length === 0">
+            No comments yet. Be the first to start the discussion!
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <form [formGroup]="commentForm" (ngSubmit)="postComment()" class="comment-form mt-4">
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Add a comment...</mat-label>
+             <textarea matInput formControlName="commentText" rows="3"></textarea>
+          </mat-form-field>
+          <div class="form-actions text-right">
+            <button mat-flat-button color="primary" type="submit" [disabled]="commentForm.invalid">Post Comment</button>
+          </div>
+        </form>
+
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Right Column: Meta Information -->
+  <div class="side-column">
+    <mat-card class="meta-card">
+      <mat-card-header>
+        <mat-card-title>Details</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="meta-item">
+          <span class="meta-label">Project</span>
+          <span class="meta-value">{{ bug.projectName }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Assignee</span>
+          <span class="meta-value" *ngIf="bug.assignedToUserName">
+            <mat-icon class="inline-icon">person</mat-icon> {{ bug.assignedToUserName }}
+          </span>
+          <span class="meta-value unassigned" *ngIf="!bug.assignedToUserName">Unassigned</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Reporter</span>
+          <span class="meta-value">{{ bug.createdByUserName || 'Admin User' }}</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Status</span>
+          <span class="meta-value" *ngIf="!isDeveloper">
+            <span [class]="'badge ' + getStatusClass(bug.status)">{{ getStatusText(bug.status) }}</span>
+          </span>
+          <span class="meta-value" *ngIf="isDeveloper">
+            <mat-form-field appearance="outline" class="status-select-field">
+              <mat-select [value]="bug.status" (selectionChange)="updateStatus($event.value)">
+                <mat-option *ngFor="let s of statuses" [value]="s.value">
+                  {{ s.viewValue }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Last Updated</span>
+          <span class="meta-value">{{ bug.updatedDate | date:'medium' }}</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

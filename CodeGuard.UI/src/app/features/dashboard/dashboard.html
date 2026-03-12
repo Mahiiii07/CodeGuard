@@ -1,0 +1,78 @@
+<div class="dashboard-header">
+  <h1>Overview Dashboard</h1>
+  <p>Track your project's bugs and issues</p>
+</div>
+
+<div class="stats-grid">
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <div class="stat-icon open-bg">
+        <mat-icon>bug_report</mat-icon>
+      </div>
+      <div class="stat-details">
+        <h3>Total Bugs</h3>
+        <h2>{{ totalBugs }}</h2>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <div class="stat-icon open-bg">
+        <mat-icon>folder_open</mat-icon>
+      </div>
+      <div class="stat-details">
+        <h3>Open Bugs</h3>
+        <h2>{{ openBugs }}</h2>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <div class="stat-icon high-bg">
+        <mat-icon>warning</mat-icon>
+      </div>
+      <div class="stat-details">
+        <h3>High Priority</h3>
+        <h2>{{ bugsByPriority.high }}</h2>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="stat-card">
+    <mat-card-content>
+      <div class="stat-icon critical-bg">
+        <mat-icon>gpp_bad</mat-icon>
+      </div>
+      <div class="stat-details">
+        <h3>Critical Issues</h3>
+        <h2>{{ bugsByPriority.critical }}</h2>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<div class="charts-grid">
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Bugs by Status</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-container">
+        <canvas #statusChart></canvas>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="chart-card">
+    <mat-card-header>
+      <mat-card-title>Bugs per Project</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="chart-container">
+        <canvas #projectChart></canvas>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

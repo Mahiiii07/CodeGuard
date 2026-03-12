@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "CDTCYYJXP1ASVW4V5WomXZZ2TGsVPLmCrfosFtviu3k=",
+  "Source": "CodeGuard.API",
+  "BasePath": "_content/CodeGuard.API",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

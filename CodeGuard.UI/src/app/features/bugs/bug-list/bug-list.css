@@ -1,0 +1,73 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 { margin: 0; font-size: 24px; font-weight: 700; color: #111827; }
+.page-header p { margin: 4px 0 0 0; color: #6b7280; font-size: 14px; }
+
+.table-card {
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+}
+
+.font-medium { font-weight: 600; }
+.text-primary { color: #111827; }
+.text-muted { color: #6b7280; }
+.text-right { text-align: right; }
+
+.bug-title a {
+  text-decoration: none;
+  color: #4f46e5;
+  transition: color 0.2s;
+}
+
+.bug-title a:hover {
+  color: #312e81;
+  text-decoration: underline;
+}
+
+.project-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: #f3f4f6;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #4b5563;
+}
+
+.project-tag mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.interactive-row:hover {
+  background-color: #f9fafb;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+::ng-deep th.mat-header-cell {
+  background-color: #f9fafb;
+  color: #4b5563;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

@@ -1,0 +1,41 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 { margin: 0; font-size: 24px; font-weight: 700; color: #111827; }
+.page-header p { margin: 4px 0 0 0; color: #6b7280; font-size: 14px; }
+
+.table-card {
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 0;
+}
+
+table {
+  width: 100%;
+}
+
+.font-medium { font-weight: 600; }
+.text-primary { color: #111827; }
+.text-muted { color: #6b7280; max-width: 300px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.text-right { text-align: right; }
+.ml-2 { margin-left: 8px; }
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: #9ca3af;
+  font-style: italic;
+}
+
+::ng-deep th.mat-header-cell {
+  background-color: #f9fafb;
+  color: #4b5563;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

@@ -1,0 +1,30 @@
+<div class="sidebar-header">
+  <mat-icon class="logo-icon">bug_report</mat-icon>
+  <h2>CodeGuard</h2>
+</div>
+
+<mat-nav-list class="nav-menu">
+  <a mat-list-item routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <mat-icon matListItemIcon>dashboard</mat-icon>
+    <span matListItemTitle>Dashboard</span>
+  </a>
+
+  <a mat-list-item routerLink="/projects" routerLinkActive="active">
+    <mat-icon matListItemIcon>folder_special</mat-icon>
+    <span matListItemTitle>Projects</span>
+  </a>
+
+  <a mat-list-item routerLink="/bugs" routerLinkActive="active">
+    <mat-icon matListItemIcon>pest_control</mat-icon>
+    <span matListItemTitle>Bugs & Issues</span>
+  </a>
+
+  <a mat-list-item *ngIf="isAdmin" routerLink="/users" routerLinkActive="active">
+    <mat-icon matListItemIcon>group</mat-icon>
+    <span matListItemTitle>User Management</span>
+  </a>
+</mat-nav-list>
+
+<div class="sidebar-footer">
+  <p>© 2026 CodeGuard</p>
+</div>

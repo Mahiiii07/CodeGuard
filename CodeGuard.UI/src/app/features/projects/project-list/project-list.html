@@ -1,0 +1,52 @@
+<div class="page-header">
+  <div>
+    <h1>Projects</h1>
+    <p>Manage software projects</p>
+  </div>
+  <button mat-flat-button color="primary" *ngIf="isAdmin" routerLink="/projects/create">
+    <mat-icon>add</mat-icon>
+    New Project
+  </button>
+</div>
+
+<mat-card class="table-card">
+  <table mat-table [dataSource]="projects" class="mat-elevation-z0">
+    
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef> Project Name </th>
+      <td mat-cell *matCellDef="let element" class="font-medium text-primary"> {{element.name}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="description">
+      <th mat-header-cell *matHeaderCellDef> Description </th>
+      <td mat-cell *matCellDef="let element" class="text-muted"> {{element.description}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="createdDate">
+      <th mat-header-cell *matHeaderCellDef> Date Created </th>
+      <td mat-cell *matCellDef="let element"> {{element.createdDate | date:'mediumDate'}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef class="text-right"> Actions </th>
+      <td mat-cell *matCellDef="let element" class="text-right">
+        <button mat-icon-button color="primary" [routerLink]="['/projects/edit', element.id]" *ngIf="isAdmin" matTooltip="Edit Project">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteProject(element.id)" *ngIf="isAdmin" matTooltip="Delete Project">
+          <mat-icon>delete</mat-icon>
+        </button>
+        <button mat-flat-button color="accent" [routerLink]="['/bugs']" [queryParams]="{project: element.id}" class="ml-2">
+          View Bugs
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell empty-state" colspan="4">No projects found.</td>
+    </tr>
+  </table>
+</mat-card>

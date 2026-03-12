@@ -1,0 +1,65 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sidebar-header {
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #111827; /* Darker header */
+}
+
+.sidebar-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  color: #6366f1; /* Indigo */
+}
+
+.nav-menu {
+  flex-grow: 1;
+  padding-top: 16px;
+}
+
+::ng-deep .mat-mdc-nav-list {
+  padding-top: 0 !important;
+}
+
+::ng-deep .mat-mdc-list-item {
+  color: #d1d5db !important;
+  margin-bottom: 4px;
+}
+
+::ng-deep .mat-mdc-list-item:hover {
+  background-color: #374151 !important;
+  color: white !important;
+}
+
+::ng-deep .mat-mdc-list-item.active {
+  background-color: #4f46e5 !important; /* Indigo */
+  color: white !important;
+  border-right: 4px solid #818cf8;
+}
+
+::ng-deep .mat-mdc-list-item .mdc-list-item__content {
+  overflow: visible;
+}
+
+::ng-deep .mat-mdc-list-item-icon {
+  color: inherit !important;
+}
+
+.sidebar-footer {
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: #9ca3af;
+  border-top: 1px solid #374151;
+}

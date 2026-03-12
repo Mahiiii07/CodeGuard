@@ -1,0 +1,22 @@
+<mat-toolbar class="top-navbar">
+  <span></span> <!-- Spacer -->
+  
+  <div class="user-profile" *ngIf="currentUser">
+    <span class="user-greeting">Hello, <strong>{{ currentUser.name }}</strong></span>
+    <span class="role-badge">{{ currentUser.role === 0 ? 'Admin' : (currentUser.role === 1 ? 'Developer' : 'Tester') }}</span>
+    
+    <button mat-icon-button [matMenuTriggerFor]="userMenu">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+    <mat-menu #userMenu="matMenu">
+      <button mat-menu-item disabled>
+        <mat-icon>person</mat-icon>
+        <span>Profile (v2)</span>
+      </button>
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        <span>Sign Out</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>

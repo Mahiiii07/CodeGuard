@@ -1,0 +1,37 @@
+.page-header {
+  margin-bottom: 24px;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-btn {
+  margin-top: -8px;
+}
+
+.page-header h1 { margin: 0; font-size: 24px; font-weight: 700; color: #111827; }
+.page-header p { margin: 4px 0 0 0; color: #6b7280; font-size: 14px; }
+
+.form-container {
+  max-width: 600px;
+}
+
+.form-card {
+  padding: 8px;
+  border-radius: 12px;
+}
+
+.w-full {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+}
