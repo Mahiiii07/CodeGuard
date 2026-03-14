@@ -1,0 +1,63 @@
+<div class="page-header" *ngIf="project">
+  <div class="flex-center">
+    <button mat-icon-button routerLink="/projects" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div>
+      <h1>{{ project.name }}</h1>
+      <p>Created on {{ project.createdDate | date:'mediumDate' }}</p>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn-primary" [routerLink]="['/bugs']" [queryParams]="{project: project.id}">
+      <mat-icon>pest_control</mat-icon>
+      Bugs
+    </button>
+    <button class="btn-secondary" *ngIf="isAdmin" [routerLink]="['/projects/edit', project.id]">
+      <mat-icon>edit</mat-icon>
+      Edit
+    </button>
+  </div>
+</div>
+
+<div class="detail-container" *ngIf="project">
+  <div class="detail-grid">
+    <div class="main-content">
+      <mat-card class="detail-card">
+        <mat-card-header>
+          <mat-card-title>Description</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="description-text">{{ project.displayDescription || project.description || 'No description provided.' }}</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <div class="side-content">
+      <mat-card class="team-card">
+        <mat-card-header>
+          <mat-card-title>Assigned Team</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="team-list" *ngIf="teamMembers.length > 0">
+            <div class="member-item" *ngFor="let member of teamMembers">
+              <img [src]="'https://ui-avatars.com/api/?name=' + member.name + '&background=random'" class="avatar">
+              <div class="member-info">
+                <div class="member-name">{{ member.name }}</div>
+                <div class="member-role">{{ member.role === 1 ? 'Developer' : (member.role === 2 ? 'QA' : 'Admin') }}</div>
+              </div>
+            </div>
+          </div>
+          <div class="empty-team" *ngIf="teamMembers.length === 0">
+            <mat-icon>group_off</mat-icon>
+            <p>No team members assigned.</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>
+
+<div class="loading-spinner" *ngIf="isLoading">
+  <div class="spinner"></div>
+</div>

@@ -4,75 +4,65 @@
 </div>
 
 <div class="stats-grid">
-  <mat-card class="stat-card">
-    <mat-card-content>
-      <div class="stat-icon open-bg">
-        <mat-icon>bug_report</mat-icon>
-      </div>
-      <div class="stat-details">
-        <h3>Total Bugs</h3>
-        <h2>{{ totalBugs }}</h2>
-      </div>
-    </mat-card-content>
-  </mat-card>
+  <div class="card stat-card">
+    <div class="stat-icon bg-total">
+      <mat-icon>bug_report</mat-icon>
+    </div>
+    <div class="stat-details">
+      <h3>Total Bugs</h3>
+      <h2>{{ totalBugs }}</h2>
+    </div>
+  </div>
 
-  <mat-card class="stat-card">
-    <mat-card-content>
-      <div class="stat-icon open-bg">
-        <mat-icon>folder_open</mat-icon>
-      </div>
-      <div class="stat-details">
-        <h3>Open Bugs</h3>
-        <h2>{{ openBugs }}</h2>
-      </div>
-    </mat-card-content>
-  </mat-card>
+  <div class="card stat-card">
+    <div class="stat-icon bg-open">
+      <mat-icon>folder_open</mat-icon>
+    </div>
+    <div class="stat-details">
+      <h3>Open Bugs</h3>
+      <h2>{{ openBugs }}</h2>
+    </div>
+  </div>
 
-  <mat-card class="stat-card">
-    <mat-card-content>
-      <div class="stat-icon high-bg">
-        <mat-icon>warning</mat-icon>
-      </div>
-      <div class="stat-details">
-        <h3>High Priority</h3>
-        <h2>{{ bugsByPriority.high }}</h2>
-      </div>
-    </mat-card-content>
-  </mat-card>
+  <div class="card stat-card">
+    <div class="stat-icon bg-progress">
+      <mat-icon>autorenew</mat-icon>
+    </div>
+    <div class="stat-details">
+      <h3>In Progress</h3>
+      <h2>{{ inProgressBugs }}</h2>
+    </div>
+  </div>
 
-  <mat-card class="stat-card">
-    <mat-card-content>
-      <div class="stat-icon critical-bg">
-        <mat-icon>gpp_bad</mat-icon>
-      </div>
-      <div class="stat-details">
-        <h3>Critical Issues</h3>
-        <h2>{{ bugsByPriority.critical }}</h2>
-      </div>
-    </mat-card-content>
-  </mat-card>
+  <div class="card stat-card">
+    <div class="stat-icon bg-closed">
+      <mat-icon>check_circle</mat-icon>
+    </div>
+    <div class="stat-details">
+      <h3>Closed Bugs</h3>
+      <h2>{{ closedBugs }}</h2>
+    </div>
+  </div>
 </div>
 
 <div class="charts-grid">
-  <mat-card class="chart-card">
-    <mat-card-header>
-      <mat-card-title>Bugs by Status</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <div class="chart-container">
-        <canvas #statusChart></canvas>
-      </div>
-    </mat-card-content>
-  </mat-card>
+  <div class="card chart-card">
+    <div class="chart-header">
+      <h3>Bugs by Status</h3>
+    </div>
+    <div class="chart-container">
+      <canvas #statusChart></canvas>
+    </div>
+  </div>
 
-  <mat-card class="chart-card">
-    <mat-card-header>
-      <mat-card-title>Bugs per Project</mat-card-title>
-    </mat-card-header>
-    <mat-card-content>
-      <div class="chart-container">
-        <canvas #projectChart></canvas>
-      </div>
-    </mat-card-content>
-  </mat-card>
+  <div class="card chart-card">
+    <div class="chart-header">
+      <h3>Bugs per Project</h3>
+    </div>
+    <div class="chart-container">
+      <canvas #projectChart></canvas>
+    </div>
+  </div>
 </div>
+
+

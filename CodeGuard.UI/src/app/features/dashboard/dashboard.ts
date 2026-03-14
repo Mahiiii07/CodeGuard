@@ -1,6 +1,5 @@
 import { Component, inject, OnInit, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { BugService } from '../../core/services/bug';
 import { ProjectService } from '../../core/services/project';
@@ -12,7 +11,7 @@ Chart.register(...registerables);
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatIconModule],
+  imports: [CommonModule, MatIconModule],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css'
 })
@@ -25,7 +24,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
   totalBugs = 0;
   openBugs = 0;
-  bugsByPriority = { low: 0, medium: 0, high: 0, critical: 0 };
+  inProgressBugs = 0;
+  closedBugs = 0;
   
   bugs: any[] = [];
   projects: any[] = [];
@@ -59,11 +59,8 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
   calculateStats() {
     this.totalBugs = this.bugs.length;
     this.openBugs = this.bugs.filter(b => b.status === 0).length; // 0 is Open
-
-    this.bugsByPriority.low = this.bugs.filter(b => b.priority === 0).length;
-    this.bugsByPriority.medium = this.bugs.filter(b => b.priority === 1).length;
-    this.bugsByPriority.high = this.bugs.filter(b => b.priority === 2).length;
-    this.bugsByPriority.critical = this.bugs.filter(b => b.priority === 3).length;
+    this.inProgressBugs = this.bugs.filter(b => b.status === 1).length; // 1 is In Progress
+    this.closedBugs = this.bugs.filter(b => b.status === 3).length; // 3 is Closed
   }
 
   renderCharts() {
@@ -79,15 +76,24 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
 
     if (this.statusChartInstance) this.statusChartInstance.destroy();
     this.statusChartInstance = new Chart(this.statusChartRef.nativeElement, {
-      type: 'pie',
+      type: 'doughnut',
       data: {
         labels: ['Open', 'In Progress', 'Testing', 'Closed'],
         datasets: [{
           data: statusCounts,
-          backgroundColor: ['#3b82f6', '#8b5cf6', '#f59e0b', '#10b981']
+          backgroundColor: ['#2563EB', '#F59E0B', '#9333EA', '#16A34A'],
+          borderWidth: 0,
+          hoverOffset: 4
         }]
       },
-      options: { responsive: true, maintainAspectRatio: false }
+      options: { 
+        responsive: true, 
+        maintainAspectRatio: false,
+        cutout: '65%',
+        plugins: {
+          legend: { position: 'bottom', labels: { padding: 20, font: { family: 'Inter', size: 13 } } }
+        }
+      }
     });
 
     // Project Chart
@@ -102,10 +108,32 @@ export class DashboardComponent implements OnInit, AfterViewInit, OnDestroy {
         datasets: [{
           label: 'Bugs',
           data: bugsPerProject,
-          backgroundColor: '#4f46e5'
+          backgroundColor: '#2563EB',
+          borderRadius: 6,
+          barThickness: 'flex',
+          maxBarThickness: 40
         }]
       },
-      options: { responsive: true, maintainAspectRatio: false }
+      options: { 
+        responsive: true, 
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          y: { 
+            beginAtZero: true,
+            grid: { color: '#E5E7EB' },
+            border: { display: false }
+          },
+          x: { 
+            grid: { display: false },
+            border: { display: false }
+          }
+        }
+      }
     });
   }
 }
+
+

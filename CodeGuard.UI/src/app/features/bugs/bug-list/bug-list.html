@@ -3,18 +3,50 @@
     <h1>Bugs & Issues</h1>
     <p>Track, manage, and resolve bugs efficiently</p>
   </div>
-  <button mat-flat-button color="primary" routerLink="/bugs/create">
+  <button class="btn-primary" routerLink="/bugs/create">
     <mat-icon>add</mat-icon>
     Report Bug
   </button>
 </div>
 
-<mat-card class="table-card">
-  <table mat-table [dataSource]="bugs" class="mat-elevation-z0 w-full">
+<!-- Filters Section purely for UI -->
+<div class="card filter-card">
+  <div class="filter-group block-search">
+    <mat-icon>search</mat-icon>
+    <input type="text" placeholder="Search bugs..." [(ngModel)]="searchTerm">
+  </div>
+  <div class="filter-group">
+    <select [(ngModel)]="priorityFilter">
+      <option value="">Priority: All</option>
+      <option value="0">Low</option>
+      <option value="1">Medium</option>
+      <option value="2">High</option>
+      <option value="3">Critical</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <select [(ngModel)]="statusFilter">
+      <option value="">Status: All</option>
+      <option value="0">Open</option>
+      <option value="1">In Progress</option>
+      <option value="2">Testing</option>
+      <option value="3">Closed</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <select [(ngModel)]="projectFilter">
+      <option value="">Project: All</option>
+      <option *ngFor="let p of projectsForFilter" [value]="p.id">{{ p.name }}</option>
+    </select>
+  </div>
+</div>
+
+<div class="card table-card">
+  <table mat-table [dataSource]="filteredBugs" class="custom-table w-full">
     
     <ng-container matColumnDef="id">
       <th mat-header-cell *matHeaderCellDef> ID </th>
-      <td mat-cell *matCellDef="let element" class="font-medium text-muted"> #{{element.id}} </td>
+      <td mat-cell *matCellDef="let element" class="text-secondary"> #{{element.id}} </td>
     </ng-container>
 
     <ng-container matColumnDef="title">
@@ -50,13 +82,13 @@
 
     <ng-container matColumnDef="createdDate">
       <th mat-header-cell *matHeaderCellDef> Reported On </th>
-      <td mat-cell *matCellDef="let element" class="text-muted"> {{element.createdDate | date:'shortDate'}} </td>
+      <td mat-cell *matCellDef="let element" class="text-secondary"> {{element.createdDate | date:'mediumDate'}} </td>
     </ng-container>
 
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef class="text-right"> Actions </th>
       <td mat-cell *matCellDef="let element" class="text-right">
-        <button mat-icon-button color="primary" [routerLink]="['/bugs', element.id]" matTooltip="View Details">
+        <button mat-icon-button class="action-btn" [routerLink]="['/bugs', element.id]" matTooltip="View Details">
           <mat-icon>visibility</mat-icon>
         </button>
       </td>
@@ -66,7 +98,15 @@
     <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="interactive-row"></tr>
     
     <tr class="mat-row" *matNoDataRow>
-      <td class="mat-cell empty-state" colspan="7">No bugs matching the criteria.</td>
+      <td class="mat-cell empty-state" colspan="7">
+        <div class="empty-state-content">
+          <mat-icon class="empty-icon">pest_control</mat-icon>
+          <h3>No bugs found</h3>
+          <p>You're all caught up! No bugs matching your criteria.</p>
+        </div>
+      </td>
     </tr>
   </table>
-</mat-card>
+</div>
+
+

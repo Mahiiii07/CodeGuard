@@ -9,22 +9,36 @@
     <span matListItemTitle>Dashboard</span>
   </a>
 
+  <a mat-list-item routerLink="/bugs" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+    <mat-icon matListItemIcon>pest_control</mat-icon>
+    <span matListItemTitle>Bugs</span>
+  </a>
+
+  <a mat-list-item routerLink="/bugs/create" routerLinkActive="active">
+    <mat-icon matListItemIcon>add_circle</mat-icon>
+    <span matListItemTitle>Create Bug</span>
+  </a>
+
   <a mat-list-item routerLink="/projects" routerLinkActive="active">
     <mat-icon matListItemIcon>folder_special</mat-icon>
     <span matListItemTitle>Projects</span>
   </a>
 
-  <a mat-list-item routerLink="/bugs" routerLinkActive="active">
-    <mat-icon matListItemIcon>pest_control</mat-icon>
-    <span matListItemTitle>Bugs & Issues</span>
-  </a>
-
   <a mat-list-item *ngIf="isAdmin" routerLink="/users" routerLinkActive="active">
     <mat-icon matListItemIcon>group</mat-icon>
-    <span matListItemTitle>User Management</span>
+    <span matListItemTitle>Users</span>
+  </a>
+
+  <mat-divider style="margin: 16px 0;"></mat-divider>
+
+  <a mat-list-item routerLink="/login">
+    <mat-icon matListItemIcon>logout</mat-icon>
+    <span matListItemTitle>Logout</span>
   </a>
 </mat-nav-list>
 
 <div class="sidebar-footer">
   <p>© 2026 CodeGuard</p>
 </div>
+
+

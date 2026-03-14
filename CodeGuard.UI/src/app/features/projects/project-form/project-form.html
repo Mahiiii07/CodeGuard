@@ -25,6 +25,15 @@
           <textarea matInput formControlName="description" rows="4" placeholder="Brief details about the project..."></textarea>
         </mat-form-field>
 
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Team Assigned</mat-label>
+          <mat-select formControlName="teamIds" multiple>
+            <mat-option *ngFor="let user of availableUsers" [value]="user.id">
+              {{user.name}} - {{ user.role === 1 ? 'Developer' : (user.role === 2 ? 'QA' : 'Admin') }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
         <div class="form-actions">
           <button mat-button type="button" routerLink="/projects">Cancel</button>
           <button mat-flat-button color="primary" type="submit" [disabled]="projectForm.invalid || isLoading">

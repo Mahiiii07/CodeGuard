@@ -3,50 +3,69 @@
     <h1>Projects</h1>
     <p>Manage software projects</p>
   </div>
-  <button mat-flat-button color="primary" *ngIf="isAdmin" routerLink="/projects/create">
+  <button class="btn-primary" *ngIf="isAdmin" routerLink="/projects/create">
     <mat-icon>add</mat-icon>
     New Project
   </button>
 </div>
 
-<mat-card class="table-card">
-  <table mat-table [dataSource]="projects" class="mat-elevation-z0">
-    
-    <ng-container matColumnDef="name">
-      <th mat-header-cell *matHeaderCellDef> Project Name </th>
-      <td mat-cell *matCellDef="let element" class="font-medium text-primary"> {{element.name}} </td>
-    </ng-container>
-
-    <ng-container matColumnDef="description">
-      <th mat-header-cell *matHeaderCellDef> Description </th>
-      <td mat-cell *matCellDef="let element" class="text-muted"> {{element.description}} </td>
-    </ng-container>
-
-    <ng-container matColumnDef="createdDate">
-      <th mat-header-cell *matHeaderCellDef> Date Created </th>
-      <td mat-cell *matCellDef="let element"> {{element.createdDate | date:'mediumDate'}} </td>
-    </ng-container>
-
-    <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef class="text-right"> Actions </th>
-      <td mat-cell *matCellDef="let element" class="text-right">
-        <button mat-icon-button color="primary" [routerLink]="['/projects/edit', element.id]" *ngIf="isAdmin" matTooltip="Edit Project">
+<div class="projects-grid">
+  <div class="card project-card" *ngFor="let project of projects">
+    <div class="project-header">
+      <div class="project-icon">
+        <mat-icon>folder</mat-icon>
+      </div>
+      <div class="project-actions" *ngIf="isAdmin">
+        <button mat-icon-button class="action-edit" [routerLink]="['/projects/edit', project.id]" matTooltip="Edit Project">
           <mat-icon>edit</mat-icon>
         </button>
-        <button mat-icon-button color="warn" (click)="deleteProject(element.id)" *ngIf="isAdmin" matTooltip="Delete Project">
+        <button mat-icon-button class="action-delete" (click)="deleteProject(project.id)" matTooltip="Delete Project">
           <mat-icon>delete</mat-icon>
         </button>
-        <button mat-flat-button color="accent" [routerLink]="['/bugs']" [queryParams]="{project: element.id}" class="ml-2">
-          View Bugs
-        </button>
-      </td>
-    </ng-container>
-
-    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </div>
+    </div>
     
-    <tr class="mat-row" *matNoDataRow>
-      <td class="mat-cell empty-state" colspan="4">No projects found.</td>
-    </tr>
-  </table>
-</mat-card>
+    <h3 class="project-title">{{project.name}}</h3>
+    <p class="project-desc">{{project.displayDescription || project.description}}</p>
+    
+    <div class="project-stats border-t">
+      <a class="stat" style="text-decoration: none; color: inherit; cursor: pointer; transition: color 0.2s; display: flex; align-items: center; gap: 8px;" [routerLink]="['/bugs']" [queryParams]="{project: project.id}">
+        <mat-icon>pest_control</mat-icon>
+        <span>View Bugs</span>
+      </a>
+      <div class="stat hidden-count" style="cursor: pointer; transition: color 0.2s;" (click)="showTeam(project.id)">
+        <mat-icon>group</mat-icon>
+        <span>Team Assigned</span>
+      </div>
+    </div>
+
+    <div class="team-section border-t" *ngIf="selectedProjectId === project.id" style="padding: 16px; background-color: #F8FAFC; border-radius: 0 0 12px 12px;">
+      <h4 style="margin: 0 0 12px 0; font-size: 12px; font-weight: 600; color: #64748B; text-transform: uppercase; letter-spacing: 0.5px;">Assigned Team Members</h4>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div *ngIf="teamMembers.length === 0" style="font-size: 13px; color: #64748b;">No members assigned.</div>
+        <div *ngFor="let member of teamMembers" style="display: flex; align-items: center; justify-content: space-between;">
+           <div style="display: flex; align-items: center; gap: 8px;">
+             <img src="https://ui-avatars.com/api/?name={{member.name}}&background=random" style="width: 28px; height: 28px; border-radius: 50%;">
+             <span style="font-size: 14px; font-weight: 500; color: #0F172A;">{{ member.name }}</span>
+           </div>
+           <span style="font-size: 11px; color: #3B82F6; background: #DBEAFE; padding: 2px 8px; border-radius: 12px; font-weight: 600;">{{ member.role === 1 ? 'Developer' : 'QA' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-footer">
+      <div class="date">{{project.createdDate | date:'mediumDate'}}</div>
+      <button class="btn-secondary btn-sm" [routerLink]="['/projects', project.id]">
+        Open Project
+      </button>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="projects.length === 0">
+    <mat-icon class="empty-icon">folder_off</mat-icon>
+    <h3>No Projects Found</h3>
+    <p>Get started by creating your first project.</p>
+  </div>
+</div>
+
+

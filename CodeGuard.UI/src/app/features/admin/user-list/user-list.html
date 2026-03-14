@@ -3,61 +3,58 @@
     <h1>User Management</h1>
     <p>Manage system access, roles, and profiles</p>
   </div>
-  <button mat-flat-button color="primary" (click)="openCreateForm()" *ngIf="!showForm">
+  <button class="btn-primary" (click)="openCreateForm()" *ngIf="!showForm">
     <mat-icon>person_add</mat-icon>
     Add User
   </button>
 </div>
 
 <!-- Inline Form Panel -->
-<mat-card class="form-panel" *ngIf="showForm">
-  <mat-card-header>
-    <mat-card-title>{{ isEditMode ? 'Edit User' : 'Add New User' }}</mat-card-title>
-  </mat-card-header>
-  <mat-card-content>
-    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-inline-form">
+<div class="form-panel-card" *ngIf="showForm">
+  <div class="form-header" style="margin-bottom: 16px;">
+    <h2 style="margin: 0; font-size: 18px; font-weight: 600; color: var(--text-primary);">{{ isEditMode ? 'Edit User' : 'Add New User' }}</h2>
+  </div>
+  <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-inline-form">
+    
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="flex-1">
+        <mat-label>Full Name</mat-label>
+        <input matInput formControlName="name" placeholder="John Doe">
+      </mat-form-field>
       
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="flex-1">
-          <mat-label>Full Name</mat-label>
-          <input matInput formControlName="name" placeholder="John Doe">
-        </mat-form-field>
-        
-        <mat-form-field appearance="outline" class="flex-1">
-          <mat-label>Email Address</mat-label>
-          <input matInput type="email" formControlName="email" placeholder="john@example.com">
-        </mat-form-field>
-      </div>
+      <mat-form-field appearance="outline" class="flex-1">
+        <mat-label>Email Address</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="john@example.com">
+      </mat-form-field>
+    </div>
 
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="flex-1">
-          <mat-label>Role</mat-label>
-          <mat-select formControlName="role">
-            <mat-option *ngFor="let r of roles" [value]="r.value">{{ r.viewValue }}</mat-option>
-          </mat-select>
-        </mat-form-field>
-        
-        <mat-form-field appearance="outline" class="flex-1">
-          <mat-label>{{ isEditMode ? 'New Password (Optional)' : 'Password' }}</mat-label>
-          <input matInput type="password" formControlName="password" placeholder="******">
-          <mat-hint *ngIf="isEditMode">Leave blank if unchanged</mat-hint>
-        </mat-form-field>
-      </div>
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="flex-1">
+        <mat-label>Role</mat-label>
+        <mat-select formControlName="role">
+          <mat-option *ngFor="let r of roles" [value]="r.value">{{ r.viewValue }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="flex-1">
+        <mat-label>{{ isEditMode ? 'New Password (Optional)' : 'Password' }}</mat-label>
+        <input matInput type="password" formControlName="password" placeholder="******">
+        <mat-hint *ngIf="isEditMode">Leave blank if unchanged</mat-hint>
+      </mat-form-field>
+    </div>
 
-      <div class="form-actions text-right mt-3">
-        <button mat-button type="button" (click)="cancelForm()">Cancel</button>
-        <button mat-flat-button color="primary" type="submit" [disabled]="userForm.invalid || isLoading">
-           {{ isLoading ? 'Saving...' : 'Save User' }}
-        </button>
-      </div>
-
-    </form>
-  </mat-card-content>
-</mat-card>
+    <div class="form-actions text-right mt-3" style="display: flex; gap: 12px; justify-content: flex-end;">
+      <button class="btn-secondary" type="button" (click)="cancelForm()">Cancel</button>
+      <button class="btn-primary" type="submit" [disabled]="userForm.invalid || isLoading">
+          {{ isLoading ? 'Saving...' : 'Save User' }}
+      </button>
+    </div>
+  </form>
+</div>
 
 <!-- Users Table -->
-<mat-card class="table-card" *ngIf="!showForm">
-  <table mat-table [dataSource]="users" class="mat-elevation-z0 w-full">
+<div class="card table-card" *ngIf="!showForm">
+  <table mat-table [dataSource]="users" class="custom-table w-full">
     
     <ng-container matColumnDef="name">
       <th mat-header-cell *matHeaderCellDef> Name </th>
@@ -77,27 +74,35 @@
     <ng-container matColumnDef="role">
       <th mat-header-cell *matHeaderCellDef> Role </th>
       <td mat-cell *matCellDef="let element">
-        <span class="role-badge" [ngClass]="{'admin': element.role === 0}">{{ getRoleText(element.role) }}</span>
+        <span [class]="'role-badge ' + (element.role === 0 ? 'role-admin' : (element.role === 1 ? 'role-developer' : 'role-tester'))">{{ getRoleText(element.role) }}</span>
       </td>
     </ng-container>
 
     <ng-container matColumnDef="actions">
       <th mat-header-cell *matHeaderCellDef class="text-right"> Actions </th>
       <td mat-cell *matCellDef="let element" class="text-right">
-        <button mat-icon-button color="primary" (click)="openEditForm(element)" matTooltip="Edit User">
+        <button mat-icon-button class="action-btn" (click)="openEditForm(element)" matTooltip="Edit User">
           <mat-icon>edit</mat-icon>
         </button>
-        <button mat-icon-button color="warn" (click)="deleteUser(element.id)" matTooltip="Delete User" [disabled]="element.role === 0">
+        <button mat-icon-button class="action-delete" (click)="deleteUser(element.id)" matTooltip="Delete User" [disabled]="element.role === 0">
           <mat-icon>delete</mat-icon>
         </button>
       </td>
     </ng-container>
 
     <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="interactive-row"></tr>
     
     <tr class="mat-row" *matNoDataRow>
-      <td class="mat-cell empty-state" colspan="4">No users found.</td>
+      <td class="mat-cell empty-state" colspan="4">
+        <div class="empty-state-content">
+          <mat-icon class="empty-icon">group_off</mat-icon>
+          <h3>No users found</h3>
+          <p>You haven't added any users to the system yet.</p>
+        </div>
+      </td>
     </tr>
   </table>
-</mat-card>
+</div>
+
+

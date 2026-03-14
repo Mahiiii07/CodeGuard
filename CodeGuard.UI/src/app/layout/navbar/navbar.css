@@ -1,30 +1,100 @@
+/* Previous contents from Step 120 */
 .top-navbar {
-  background-color: white;
-  color: #374151;
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
   display: flex;
   justify-content: space-between;
   z-index: 10;
+  height: 64px;
+  padding: 0 24px;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-logo-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-logo-box h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.nav-logo-box .logo-icon {
+  color: var(--color-primary);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  padding: 6px 12px;
+  width: 300px;
+  border: 1px solid var(--border-color);
+  transition: all 0.2s;
+}
+
+.search-bar:focus-within {
+  border-color: var(--color-primary);
+  background-color: var(--bg-primary);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.search-icon {
+  color: var(--text-secondary);
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+.search-bar input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  outline: none;
+  font-size: 14px;
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-secondary);
 }
 
 .user-profile {
   display: flex;
   align-items: center;
-  gap: 12px;
 }
 
-.user-greeting {
-  font-size: 14px;
-  color: #4b5563;
+::ng-deep .logout-item-compact {
+  height: 36px !important;
+  line-height: 36px !important;
+  font-size: 13px !important;
+  padding: 0 16px !important;
 }
 
-.role-badge {
-  background-color: #e0e7ff;
-  color: #4338ca;
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+::ng-deep .logout-item-compact .mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 8px !important;
 }
+
+@media (max-width: 600px) {
+  .search-bar { display: none; }
+  .nav-logo-box h2 { display: none; }
+  .navbar-left { gap: 16px; }
+}
+
+

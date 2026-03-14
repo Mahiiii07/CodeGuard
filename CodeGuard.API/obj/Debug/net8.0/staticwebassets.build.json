@@ -1,11 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "CDTCYYJXP1ASVW4V5WomXZZ2TGsVPLmCrfosFtviu3k=",
-  "Source": "CodeGuard.API",
-  "BasePath": "_content/CodeGuard.API",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": []
-}
+{"Version":1,"Hash":"h5/EIcf2090BnzhPZJNeRV4YRtXmYFqcm8g+szdvQJ0=","Source":"CodeGuard.API","BasePath":"_content/CodeGuard.API","Mode":"Default","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}

@@ -1,22 +1,36 @@
 <mat-toolbar class="top-navbar">
-  <span></span> <!-- Spacer -->
-  
+  <div class="navbar-left">
+    <div class="nav-logo-box">
+      <mat-icon class="logo-icon">bug_report</mat-icon>
+      <h2>CodeGuard</h2>
+    </div>
+    <div class="search-bar">
+      <mat-icon class="search-icon">search</mat-icon>
+      <input type="text" placeholder="Search bugs, projects..." (keyup.enter)="onSearch($event)">
+    </div>
+  </div>
+
   <div class="user-profile" *ngIf="currentUser">
-    <span class="user-greeting">Hello, <strong>{{ currentUser.name }}</strong></span>
-    <span class="role-badge">{{ currentUser.role === 0 ? 'Admin' : (currentUser.role === 1 ? 'Developer' : 'Tester') }}</span>
-    
-    <button mat-icon-button [matMenuTriggerFor]="userMenu">
-      <mat-icon>account_circle</mat-icon>
-    </button>
+    <div class="user-dropdown-trigger" [matMenuTriggerFor]="userMenu" style="display: flex; align-items: center; gap: 4px; cursor: pointer; padding: 4px; border-radius: 8px;">
+      <div class="user-avatar-initials" style="width: 40px; height: 40px; border-radius: 50%; background-color: #FDE68A; color: #0F172A; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 16px;">
+        {{ getInitials(currentUser.name) }}
+      </div>
+      <mat-icon style="color: #475569;">keyboard_arrow_down</mat-icon>
+    </div>
+
     <mat-menu #userMenu="matMenu">
-      <button mat-menu-item disabled>
-        <mat-icon>person</mat-icon>
-        <span>Profile (v2)</span>
-      </button>
-      <button mat-menu-item (click)="logout()">
+      <div class="user-menu-header" style="padding: 12px 16px; border-bottom: 1px solid #F1F5F9; margin-bottom: 8px;">
+        <div style="font-weight: 700; font-size: 14px; color: #0F172A; line-height: 1.2;">{{ currentUser.name }}</div>
+        <div style="font-size: 12px; color: #64748B; margin-top: 2px;">
+          {{ currentUser.role === 0 ? 'Administrator' : (currentUser.role === 1 ? 'Developer' : 'Quality Assurance') }}
+        </div>
+      </div>
+      <button mat-menu-item (click)="logout()" class="logout-item-compact">
         <mat-icon>logout</mat-icon>
         <span>Sign Out</span>
       </button>
     </mat-menu>
   </div>
 </mat-toolbar>
+
+

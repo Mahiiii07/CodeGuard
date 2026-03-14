@@ -5,22 +5,48 @@
   margin-bottom: 24px;
 }
 
-.page-header h1 { margin: 0; font-size: 24px; font-weight: 700; color: #111827; }
-.page-header p { margin: 4px 0 0 0; color: #6b7280; font-size: 14px; }
+.page-header h1 { margin: 0; font-size: 24px; font-weight: 700; color: var(--text-primary); }
+.page-header p { margin: 4px 0 0 0; color: var(--text-secondary); font-size: 14px; }
 
 .table-card {
-  border-radius: 12px;
-  overflow: hidden;
   padding: 0;
+  overflow: hidden;
 }
 
-table {
+.custom-table {
   width: 100%;
+  background: transparent;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  background-color: #F8FAFC !important;
+  color: var(--text-secondary) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 16px 24px !important;
+}
+
+::ng-deep .mat-mdc-cell {
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 16px 24px !important;
+  font-size: 14px !important;
+  color: var(--text-primary) !important;
+}
+
+.interactive-row {
+  transition: background-color 0.2s;
+}
+
+.interactive-row:hover {
+  background-color: #F8FAFC;
 }
 
 .font-medium { font-weight: 600; }
-.text-primary { color: #111827; }
-.text-muted { color: #6b7280; }
+.text-primary { color: var(--text-primary) !important; }
+.text-muted { color: var(--text-secondary) !important; }
 .text-right { text-align: right; }
 
 .user-cell {
@@ -30,10 +56,10 @@ table {
 }
 
 .avatar {
-  background-color: #e5e7eb;
-  color: #4b5563;
-  width: 32px;
-  height: 32px;
+  background-color: #EFF6FF;
+  color: var(--color-primary);
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -41,32 +67,22 @@ table {
   font-weight: 700;
   font-size: 14px;
   text-transform: uppercase;
+  border: 1px solid #BFDBFE;
 }
 
-.role-badge {
-  background-color: #f3f4f6;
-  color: #4b5563;
-  font-size: 12px;
-  padding: 4px 8px;
+/* Form panel styles */
+.form-panel-card {
   border-radius: 12px;
-  font-weight: 600;
-}
-
-.role-badge.admin {
-  background-color: #e0e7ff;
-  color: #4338ca;
-}
-
-.form-panel {
-  border-radius: 12px;
-  padding: 16px;
+  padding: 24px;
   margin-bottom: 24px;
-  border-left: 4px solid #4f46e5;
+  border-left: 4px solid var(--color-primary);
+  box-shadow: var(--shadow-md);
+  background-color: var(--bg-primary);
 }
 
 .form-row {
   display: flex;
-  gap: 16px;
+  gap: 24px;
   margin-bottom: 8px;
 }
 
@@ -75,21 +91,44 @@ table {
 }
 
 .mt-3 {
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 .empty-state {
   text-align: center;
-  padding: 48px;
-  color: #9ca3af;
-  font-style: italic;
+  padding: 64px 24px !important;
 }
 
-::ng-deep th.mat-header-cell {
-  background-color: #f9fafb;
-  color: #4b5563;
-  font-weight: 600;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.empty-state-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
+
+.empty-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #CBD5E1;
+}
+
+.empty-state h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.action-btn { color: var(--text-secondary); }
+.action-btn:hover { color: var(--color-primary); background-color: #EFF6FF; border-radius: 8px; }
+.action-delete { color: var(--text-secondary); }
+.action-delete:hover { color: var(--color-error); background-color: #FEF2F2; border-radius: 8px; }
+
+
